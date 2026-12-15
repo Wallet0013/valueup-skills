@@ -5,7 +5,7 @@
 <style>
 /* VOICE work: a reference book's contents pages read by consultants
    IDEA a planning office drawing: the book's structure as one ruled plan
-   PICTURE the structure map: diagnosis band over a six-station route with the learning loop returning
+   PICTURE the structure map: diagnosis band over a seven-station route with the learning loop returning
    COLOUR stone ground, black ink, white panels, brick accent for the diagnosis entry
    TYPE Schibsted Grotesk + Noto Sans JP
    LAYOUT laptop: title and lead across, map full width, then sticky contents left and chapters right; phone: stacked, map as a 2-column grid */
@@ -28,12 +28,12 @@ header p{max-width:46em;margin:0;color:var(--muted)}
 .diag .levels{align-self:center;font-size:14px;text-decoration:underline!important;text-underline-offset:3px;white-space:nowrap}
 .down{display:flex;justify-content:center;align-items:center;gap:10px;color:var(--accent);font-size:14px;font-weight:500}
 .down::before{content:"";width:2px;height:22px;background:var(--accent)}
-.route{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding-bottom:30px}
+.route{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;padding-bottom:30px}
 .route::after{content:"";position:absolute;left:8%;right:8%;bottom:4px;height:22px;border:2px solid var(--ink);border-top:0}
 .st{position:relative;background:var(--panel);border:1px solid var(--rule);padding:14px 14px 16px;text-decoration:none;display:block}
 .st:hover{border-color:var(--ink)}
 .st b{display:block;font:700 13px/1 "Schibsted Grotesk",sans-serif;color:var(--muted);margin-bottom:6px}
-.st span{font-weight:700;font-size:17px;line-height:1.35}
+.st span{font-weight:700;font-size:15px;line-height:1.35}
 .st:not(:last-child)::after{content:"";position:absolute;right:-12px;top:50%;width:12px;height:2px;background:var(--ink)}
 .st.loop{background:var(--tint);border-color:var(--accent)}
 .foot{font-size:14px;color:var(--muted);margin-top:4px}
@@ -65,8 +65,8 @@ code{font-size:14px;background:var(--tint);padding:1px 5px}
 .pending{background:var(--panel);border-left:4px solid var(--accent);padding:14px 22px;margin-bottom:40px}
 .pending h2{font-size:18px;margin:4px 0 6px}
 .pending ul{margin:0;padding-left:1.2em}
-@media(max-width:900px){.route::after{display:none}.route{padding-bottom:0}.layout{grid-template-columns:minmax(0,1fr);gap:0}nav{display:none}.diag{grid-template-columns:repeat(3,minmax(0,1fr))}.diag .head,.diag .levels{grid-column:1/-1}.route{grid-template-columns:repeat(3,minmax(0,1fr))}.st:nth-child(3)::after{display:none}}
-@media(max-width:600px){.diag{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:repeat(2,minmax(0,1fr))}.st::after{display:none}.st:nth-child(3)::after{display:none}.sub{padding:2px 14px 8px}table{font-size:13px}th,td{padding:6px 4px}}
+@media(max-width:900px){.route::after{display:none}.route{padding-bottom:0}.layout{grid-template-columns:minmax(0,1fr);gap:0}nav{display:none}.diag{grid-template-columns:repeat(3,minmax(0,1fr))}.diag .head,.diag .levels{grid-column:1/-1}.route{grid-template-columns:repeat(4,minmax(0,1fr))}.st:nth-child(4)::after{display:none}}
+@media(max-width:600px){.diag{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:repeat(2,minmax(0,1fr))}.st::after{display:none}.sub{padding:2px 14px 8px}table{font-size:13px}th,td{padding:6px 4px}}
 </style>
 
 <header class="band">
@@ -84,13 +84,14 @@ code{font-size:14px;background:var(--tint);padding:1px 5px}
       <a class="down" {{L01d}}>優先レイヤーを決める</a>
       <div class="route">
         <a class="st" {{L02}}><b>2</b><span>戦略</span></a>
-        <a class="st" {{L03}}><b>3</b><span>準備</span></a>
-        <a class="st" {{L04}}><b>4</b><span>アカウントプラン</span></a>
-        <a class="st" {{L05}}><b>5</b><span>実行</span></a>
-        <a class="st" {{L06}}><b>6</b><span>管理</span></a>
-        <a class="st loop" {{L07}}><b>7</b><span>学習</span></a>
+        <a class="st" {{L03}}><b>3</b><span>オファリング</span></a>
+        <a class="st" {{L04}}><b>4</b><span>準備</span></a>
+        <a class="st" {{L05}}><b>5</b><span>アカウントプラン</span></a>
+        <a class="st" {{L06}}><b>6</b><span>実行</span></a>
+        <a class="st" {{L07}}><b>7</b><span>管理</span></a>
+        <a class="st loop" {{L08}}><b>8</b><span>学習</span></a>
       </div>
-      <p class="foot">学習の結果は戦略に戻ります。前提と使い方は<a {{L00}}>序章</a>にまとめています。</p>
+      <p class="foot">学習の結果は戦略とオファリングに戻ります。前提と使い方は<a {{L00}}>序章</a>にまとめています。</p>
     </div>
   </div>
 </header>
