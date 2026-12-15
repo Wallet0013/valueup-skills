@@ -15,11 +15,12 @@ CHAPTERS = [
     ("00-introduction", []),
     ("01-diagnosis", ["01-earning-power", "02-reproducibility", "03-information-foundation", "04-prioritization"]),
     ("02-strategy", []),
-    ("03-preparation", []),
-    ("04-account-plan", []),
-    ("05-execution", []),
-    ("06-management", []),
-    ("07-learning", []),
+    ("03-offering", []),
+    ("04-preparation", []),
+    ("05-account-plan", []),
+    ("06-execution", []),
+    ("07-management", []),
+    ("08-learning", []),
     ("99-appendix", []),
 ]
 
@@ -151,11 +152,12 @@ def build() -> str:
         .replace("{{L01c}}", f'href="#{anchor("01-diagnosis/03-information-foundation")}"')
         .replace("{{L01d}}", f'href="#{anchor("01-diagnosis/04-prioritization")}"')
         .replace("{{L02}}", link("02-strategy"))
-        .replace("{{L03}}", link("03-preparation"))
-        .replace("{{L04}}", link("04-account-plan"))
-        .replace("{{L05}}", link("05-execution"))
-        .replace("{{L06}}", link("06-management"))
-        .replace("{{L07}}", link("07-learning"))
+        .replace("{{L03}}", link("03-offering"))
+        .replace("{{L04}}", link("04-preparation"))
+        .replace("{{L05}}", link("05-account-plan"))
+        .replace("{{L06}}", link("06-execution"))
+        .replace("{{L07}}", link("07-management"))
+        .replace("{{L08}}", link("08-learning"))
     )
 
 
