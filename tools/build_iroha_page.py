@@ -27,7 +27,7 @@ CHAPTERS = [
 
 SKILLS = ROOT / "skills"
 SKILL_DOCS = {
-    "account-plan": ["references/structure.md", "references/checklist.md", "references/account-tiering.md"],
+    "account-plan": ["references/structure.md", "references/checklist.md", "references/review-summary.md", "references/account-tiering.md"],
 }
 SKILL_FILES = {}
 for _sk, _refs in SKILL_DOCS.items():
