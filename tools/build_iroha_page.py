@@ -25,6 +25,17 @@ CHAPTERS = [
 ]
 
 
+SKILLS = ROOT / "skills"
+SKILL_DOCS = {
+    "account-plan": ["references/structure.md", "references/checklist.md", "references/account-tiering.md"],
+}
+SKILL_FILES = {}
+for _sk, _refs in SKILL_DOCS.items():
+    SKILL_FILES[(SKILLS / _sk / "SKILL.md").resolve()] = "k-" + _sk
+    for _r in _refs:
+        SKILL_FILES[(SKILLS / _sk / _r).resolve()] = "k-" + _sk + "-" + Path(_r).stem
+
+
 def anchor(rel: str) -> str:
     return "s-" + re.sub(r"[^a-z0-9]+", "-", rel.lower()).strip("-")
 
@@ -33,6 +44,10 @@ def resolve_link(href: str, base: Path) -> str:
     if href.startswith("http"):
         return href
     target = (base / href).resolve()
+    if target in SKILL_FILES:
+        return "#" + SKILL_FILES[target]
+    if not target.is_relative_to(IROHA):
+        return GH.replace("/iroha/", "/") + target.relative_to(ROOT).as_posix()
     rel = target.relative_to(IROHA).as_posix()
     if rel.endswith("README.md"):
         d = rel[: -len("README.md")].rstrip("/")
@@ -61,6 +76,8 @@ def inline(text: str, base: Path) -> str:
 
 def render(md: str, base: Path, shift: int, skip_h1: bool) -> tuple[str, str, str]:
     """Markdown を HTML に変換します。戻り値は (見出し, 本文HTML, 冒頭段落)。"""
+    if md.startswith("---\n"):
+        md = md.split("\n---\n", 1)[1]
     lines = md.splitlines()
     title, lead, out, i = "", "", [], 0
     while i < len(lines):
@@ -85,9 +102,15 @@ def render(md: str, base: Path, shift: int, skip_h1: bool) -> tuple[str, str, st
         elif line.startswith("- "):
             items = []
             while i < len(lines) and lines[i].startswith("- "):
-                items.append(f"<li>{inline(lines[i][2:], base)}</li>")
+                items.append("<li>" + inline(re.sub(r"^\[[ x]\] ", "☐ ", lines[i][2:]), base) + "</li>")
                 i += 1
             out.append("<ul>" + "".join(items) + "</ul>")
+        elif re.match(r"^\d+\. ", line):
+            items = []
+            while i < len(lines) and re.match(r"^\d+\. ", lines[i]):
+                items.append("<li>" + inline(re.sub(r"^\d+\. ", "", lines[i]), base) + "</li>")
+                i += 1
+            out.append("<ol>" + "".join(items) + "</ol>")
         elif line.startswith("|"):
             rows = []
             while i < len(lines) and lines[i].startswith("|"):
@@ -101,7 +124,7 @@ def render(md: str, base: Path, shift: int, skip_h1: bool) -> tuple[str, str, st
             out.append(f'<div class="scroll"><table>{t}</table></div>')
         elif line.strip():
             para = []
-            while i < len(lines) and lines[i].strip() and not re.match(r"^(#|- |\||```)", lines[i]):
+            while i < len(lines) and lines[i].strip() and not re.match(r"^(#|- |\||```|\d+\. )", lines[i]):
                 para.append(lines[i])
                 i += 1
             p = inline(" ".join(para), base)
@@ -133,6 +156,21 @@ def build() -> str:
             + "</li>"
         )
         cards.append((ch, title))
+    for sk, refs in SKILL_DOCS.items():
+        sd = SKILLS / sk
+        _, content, _ = render((sd / "SKILL.md").read_text(), sd, 1, True)
+        title = f"Skill　{sk}"
+        parts = [f'<section class="chapter" id="k-{sk}"><h2>{html.escape(title)}</h2>{content}']
+        sub_nav = []
+        for r in refs:
+            rf = sd / r
+            st, sc, _ = render(rf.read_text(), rf.parent, 2, True)
+            aid = f"k-{sk}-{Path(r).stem}"
+            parts.append(f'<div class="sub" id="{aid}"><h3>{html.escape(st)}</h3>{sc}</div>')
+            sub_nav.append(f'<li><a href="#{aid}">{html.escape(st)}</a></li>')
+        parts.append("</section>")
+        body.append("".join(parts))
+        nav.append(f'<li><a href="#k-{sk}">{html.escape(title)}</a><ul>{"".join(sub_nav)}</ul></li>')
     top_title, _, top_lead = render((IROHA / "README.md").read_text(), IROHA, 0, True)
     m = re.search(r"## 未決事項\n(.*?)(\n## |\Z)", (IROHA / "README.md").read_text(), re.S)
     pending = render("## 未決事項\n" + m.group(1), IROHA, 0, True)[1] if m else ""
